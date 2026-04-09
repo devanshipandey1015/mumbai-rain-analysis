@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mumbai Monsoon Brief</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <section class="masthead panel">
+      <div>
+        <p class="eyebrow">MUMBAI MONSOON BRIEF</p>
+        <h1>A climate memo on rainfall seasonality, departures, and near-term outlook.</h1>
+        <p class="lede">This report keeps the same scientific meaning as before: annual context, monthly distribution, anomaly diagnostics, and SARIMA-based projection.</p>
+      </div>
+      <aside class="map-note">
+        <p><strong>Study area</strong><br>Mumbai, India</p>
+        <p><strong>Coordinates</strong><br>19.07N, 72.88E</p>
+        <p><strong>Time window</strong><br>1901-2021 monthly rainfall</p>
+      </aside>
+    </section>
+
+    <section class="control-bar panel">
+      <div>
+        <label for="monthFocus">Month focus</label>
+        <input id="monthFocus" type="range" min="0" max="11" value="6">
+        <p id="monthLabel">Focus: Jul</p>
+      </div>
+      <div class="stat-inline">
+        <span>Latest total</span><strong>3,073.8 mm</strong>
+      </div>
+      <div class="stat-inline">
+        <span>Monsoon share</span><strong>87.9%</strong>
+      </div>
+      <div class="stat-inline">
+        <span>Model</span><strong>SARIMA</strong>
+      </div>
+    </section>
+
+    <section class="story-grid">
+      <article class="panel">
+        <h2>Annual context</h2>
+        <p class="desc">How 2021 sits against recent-year baseline and annual variability.</p>
+        <div id="chart-context" class="chart short"></div>
+      </article>
+      <article class="panel">
+        <h2>Seasonal wheel</h2>
+        <p class="desc">Polar season profile comparing 2021 against climatology.</p>
+        <div id="chart-wheel" class="chart short"></div>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Intra-year distribution</h2>
+      <p class="desc">Lollipop design for monthly totals; highlighted month follows the scrubber above.</p>
+      <div id="chart-lollipop" class="chart"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Monthly anomaly dots</h2>
+      <p class="desc">Diverging dot plot showing positive/negative departure from long-term monthly normal.</p>
+      <div id="chart-dots" class="chart"></div>
+    </section>
+
+    <section class="story-grid">
+      <article class="panel">
+        <h2>Model check</h2>
+        <p class="desc">Observed vs predicted points for the 2021 holdout months.</p>
+        <div id="chart-check" class="chart short"></div>
+      </article>
+      <article class="panel">
+        <h2>Forecast cone</h2>
+        <p class="desc">Six-month outlook with central estimate and uncertainty ribbon.</p>
+        <div id="chart-cone" class="chart short"></div>
+      </article>
+    </section>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

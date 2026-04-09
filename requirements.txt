@@ -1,0 +1,6 @@
+flask
+pandas
+numpy<2
+statsmodels
+scikit-learn
+pmdarima
